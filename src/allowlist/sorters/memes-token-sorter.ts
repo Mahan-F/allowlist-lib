@@ -42,7 +42,7 @@ export class MemesTokenSorter implements TokenSorter {
     return Object.values(wallets)
       .sort((a, d) => {
         if (d.tokens.length === a.tokens.length) {
-          return blockTdhs[d.owner] - blockTdhs[a.owner];
+          return (blockTdhs[d.owner] ?? 0) - (blockTdhs[a.owner] ?? 0);
         }
         return d.tokens.length - a.tokens.length;
       })
@@ -82,7 +82,7 @@ export class MemesTokenSorter implements TokenSorter {
     });
     const sortedResults = Object.values(wallets).sort((a, d) => {
       if (d.uniqueTokens.size === a.uniqueTokens.size) {
-        return blockTdhs[d.owner] - blockTdhs[a.owner];
+        return (blockTdhs[d.owner] ?? 0) - (blockTdhs[a.owner] ?? 0);
       }
       return d.uniqueTokens.size - a.uniqueTokens.size;
     });
