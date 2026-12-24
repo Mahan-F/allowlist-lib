@@ -67,7 +67,7 @@ export class TransfersService {
     ]);
     this.logger.info(`All transfers for ${contract} saved`);
     return allTransfers.filter(
-      (it) => !tokenIds.length || tokenIds.includes(it.tokenID),
+      (it) => !tokenIdsArray.length || tokenIdsArray.includes(it.tokenID),
     );
   }
 

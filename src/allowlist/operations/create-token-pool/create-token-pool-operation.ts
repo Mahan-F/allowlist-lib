@@ -336,15 +336,15 @@ export class CreateTokenPoolOperation implements AllowlistOperationExecutor {
     state: AllowlistState;
     tokenIds: string[] | null;
   }): Promise<TokenOwnership[]> {
-    const { params } = p;
-    const { contract, tokenIds, blockNo } = params;
+    const { params, tokenIds } = p;
+    const { contract, blockNo } = params;
     this.logger.info(
       `Attempting to retrieve tokens for contract ${contract} from transfer pool`,
     );
     const transfers = await this.transfersService.getCollectionTransfers({
       contract,
       blockNo,
-      tokenIds,
+      tokenIds: params.tokenIds,
     });
     this.logger.info(
       `Got ${transfers.length} tokens for contract ${contract} from transfer pool. Building token owners state from it`,
